@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧅 Threat Event: Unauthorizedd TOR Usage
+# 🧅 Threat Event: Unauthorized TOR Usage
 
 ### Unauthorized TOR Browser Installation and Use
 
