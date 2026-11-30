@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧅 Threat Hunt Report: Unauthorized TOR Usage
+# 🧅 Threat Hunt Report: Unauthorizedd TOR Usage
 
 ### Official Internship [Cyber Range](http://joshmadakor.tech/cyber-range) Project
 
