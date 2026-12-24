@@ -51,7 +51,7 @@ Three Defender tables cover the full lifecycle of this activity, from download t
 
 | Table | What it catches here |
 |---|---|
-| [`DeviceFileEvents`](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceinfo-table) | The installer landing on disk, the shopping list being created, and later deleted |
+| [`DeviceFileEvents`](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicefileevents-table) | The installer landing on disk, the shopping list being created, and later deleted |
 | [`DeviceProcessEvents`](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceinfo-table) | The silent install command, plus the Tor Browser and its background service actually starting |
 | [`DeviceNetworkEvents`](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicenetworkevents-table) | `tor.exe` and `firefox.exe` making outbound connections on Tor's known ports: `9001, 9030, 9040, 9050, 9051, 9150` |
 
