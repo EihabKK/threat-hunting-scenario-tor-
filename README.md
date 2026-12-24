@@ -59,7 +59,7 @@ Before digging in, I laid out a simple plan for where Tor activity would most li
 
 ### 1️⃣ Searched the `DeviceFileEvents` Table
 
-I started broad: a search for any file event containing the string "tor". That turned up a device named "ekvm" where a user had downloaded a Tor installer, which then spawned a batch of Tor-related files on the desktop. One file stood out immediately, a text file called `tor-shopping-list.txt`, created at `2026-07-11T08:18:54.9073293Z`. That filename alone was enough to tell me this wasn't an accidental download.
+I started broad: a search for any file event containing the string "tor". That turned up a device named "ekvm" where a user had downloaded a Tor installer, which then spawned a batch of Tor-related files on the desktop. One file stood out immediately, a text file called `tor shopping list.txt`, created at `2026-07-11T08:18:54.9073293Z`. That filename alone was enough to tell me this wasn't an accidental download.
 
 <details>
 <summary><strong>▶ Query used to locate events</strong></summary>
