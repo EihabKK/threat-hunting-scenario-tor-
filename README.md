@@ -4,7 +4,7 @@
 
 ### Official Internship [Cyber Range](http://joshmadakor.tech/cyber-range) Project
 
-<img width="380" src="https://github.com/user-attachments/assets/44bac428-01bb-4fe9-9d85-96cba7698bee" alt="Tor Logo with the onion and a crosshair on it"/>
+<img width="1774" height="887" alt="image" src="https://github.com/user-attachments/assets/452d82e1-be13-43b9-92dc-f7633ba2aee8" />
 
 [![Platform](https://img.shields.io/badge/Platform-Microsoft%20Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white)](#platforms-and-languages-leveraged)
 [![EDR](https://img.shields.io/badge/EDR-Microsoft%20Defender%20for%20Endpoint-00A4EF?style=flat-square&logo=windowsdefender&logoColor=white)](#platforms-and-languages-leveraged)
