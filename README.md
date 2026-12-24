@@ -100,7 +100,7 @@ DeviceProcessEvents
 
 ### 3️⃣ Searched the `DeviceProcessEvents` Table for TOR Browser Execution
 
-Installing Tor and actually opening it are two different things, so I checked for that next. The logs confirmed the browser was launched at `2026-07-11T08:12:43.7777455Z`, with `firefox.exe` (the process Tor Browser runs under) and `tor.exe` both spawning shortly after. That's the clearest signal yet: not just downloaded, but opened and running.
+Installing Tor and actually opening it are two different things, so I checked for that next. The logs confirmed the browser was launched at `2026-07-11T04:13:43.7777455Z`, with `firefox.exe` (the process Tor Browser runs under) and `tor.exe` both spawning shortly after. That's the clearest signal yet: not just downloaded, but opened and running.
 
 <details>
 <summary><strong>▶ Query used to locate events</strong></summary>
