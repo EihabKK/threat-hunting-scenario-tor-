@@ -3,8 +3,6 @@
 
 # 🧅 Threat Hunt Report
 
-### Official Internship [Cyber Range](http://joshmadakor.tech/cyber-range) Project
-
 <img width="1774" height="887" alt="image" src="https://github.com/user-attachments/assets/452d82e1-be13-43b9-92dc-f7633ba2aee8" />
 
 [![Platform](https://img.shields.io/badge/Platform-Microsoft%20Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white)](#platforms-and-languages-leveraged)
