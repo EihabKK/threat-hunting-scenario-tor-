@@ -5,7 +5,7 @@
 <img width="1774" height="887" alt="image" src="https://github.com/user-attachments/assets/aa37907c-bb04-46dd-91d2-b443043a10bb" />
 
 
-*The attacker-side playbook behind the [Threat Hunt Report](https://github.com/EihabKK/threat-hunting-scenario-tor-/blob/main/README.md)*
+*The attacker-side playbook behind the [Threat Hunt Report](tor-threat-hunt-report.md)*
 
 [![Type](https://img.shields.io/badge/Type-Scenario%20Creation-orange?style=flat-square)](#how-i-built-the-scenario)
 [![Query Language](https://img.shields.io/badge/Query%20Language-KQL-4479A1?style=flat-square)](#pulling-it-back-out)
