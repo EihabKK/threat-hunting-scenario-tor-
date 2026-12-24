@@ -39,7 +39,7 @@ Management suspected employees were using Tor to bypass network security control
 
 | Document | What's in it |
 |---|---|
-| [🕵️ Scenario Build](tor-scenario-build.md) | The exact steps I ran to generate the Tor installation, usage, and cleanup activity this hunt is based on |
+| [🕵️ Scenario Build](threat-hunting-scenario-tor-event-creation.md) | The exact steps I ran to generate the Tor installation, usage, and cleanup activity this hunt is based on |
 | [🔍 Threat Hunt Report](tor-threat-hunt-report.md) | The full investigation: queries, findings, timeline, and the response taken |
 
 ## Skills Demonstrated
