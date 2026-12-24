@@ -3,12 +3,11 @@
 # 🧅 Threat Hunting Project: Unauthorized TOR Usage
 
 
-A simulated insider-threat scenario, paired with the threat hunt that followed: detecting unauthorized installation and use of Tor Browser on a Windows endpoint with Microsoft Defender for Endpoint.
+A simulated insider-threat scenario where I generated unauthorized Tor Browser activity on a Windows endpoint and hunted it down using Microsoft Defender for Endpoint and KQL.
 
 [![Platform](https://img.shields.io/badge/Platform-Microsoft%20Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white)](#platforms-and-languages-leveraged)
 [![EDR](https://img.shields.io/badge/EDR-Microsoft%20Defender%20for%20Endpoint-00A4EF?style=flat-square&logo=windowsdefender&logoColor=white)](#platforms-and-languages-leveraged)
 [![Query Language](https://img.shields.io/badge/Query%20Language-KQL-4479A1?style=flat-square)](#platforms-and-languages-leveraged)
-[![Status](https://img.shields.io/badge/Status-Resolved-success?style=flat-square)](#response-taken)
 
 </div>
 
