@@ -1,6 +1,7 @@
 <div align="center">
 
-# 🧅 Threat Hunting Report
+# 🧅 Threat Hunting Project: Unauthorized TOR Usage
+
 
 A simulated insider-threat scenario, paired with the threat hunt that followed: detecting unauthorized installation and use of Tor Browser on a Windows endpoint with Microsoft Defender for Endpoint.
 
