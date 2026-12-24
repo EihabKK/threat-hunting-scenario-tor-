@@ -1,5 +1,6 @@
 <div align="center">
-# 🧅 Threat Hunt Report: Unauthorizedd TOR Usage
+
+# 🧅 Threat Hunt Report: Unauthorized TOR Usage
 
 ### Official Internship [Cyber Range](http://joshmadakor.tech/cyber-range) Project
 
@@ -40,9 +41,11 @@
 
 ## 🎯 Scenario
 
-Management suspects that some employees may be using TOR browsers to bypass network security controls because recent network logs show unusual encrypted traffic patterns and connections to known TOR entry nodes. Additionally, there have been anonymous reports of employees discussing ways to access restricted sites during work hours. The goal is to detect any TOR usage and analyze related security incidents to mitigate potential risks. If any use of TOR is found, notify management.
+I was asked to look into a report that some employees might be using Tor to get around our network security controls. The trigger was a mix of unusual encrypted traffic patterns in the network logs, connections to known Tor entry nodes, and an anonymous tip that employees had been discussing ways to reach restricted sites during work hours. My job was to confirm whether Tor was actually in use, trace what happened if it was, and flag it to management.
 
 ### 🗺️ High-Level TOR-Related IoC Discovery Plan
+
+Before digging in, I laid out a simple plan for where Tor activity would most likely leave a trace:
 
 | Step | Table | Objective |
 |---|---|---|
@@ -56,7 +59,7 @@ Management suspects that some employees may be using TOR browsers to bypass netw
 
 ### 1️⃣ Searched the `DeviceFileEvents` Table
 
-Searched the DeviceFileEvents table for ANY file that had the string "tor" in it and discovered what looks like the user "ekvm" downloaded a tor installer, did something that resulted in many tor-related files being copied to the desktop and the creation of a file called "tor-shopping-list.txt" on the desktop at 2026-07-11T08:18:54.9073293Z.
+I started broad: a search for any file event containing the string "tor". That turned up a device named "ekvm" where a user had downloaded a Tor installer, which then spawned a batch of Tor-related files on the desktop. One file stood out immediately, a text file called `tor-shopping-list.txt`, created at `2026-07-11T08:18:54.9073293Z`. That filename alone was enough to tell me this wasn't an accidental download.
 
 <details>
 <summary><strong>▶ Query used to locate events</strong></summary>
@@ -77,8 +80,7 @@ DeviceFileEvents
 
 ### 2️⃣ Searched the `DeviceProcessEvents` Table
 
-Searched the DeviceProcessEvents table for any ProcessCommandLine that contained the string "tor-browser-windows-x86_64-portable-15.0.17.exe /S". Based on the the logs returned, at
-2026-07-11T08:12:07.8552813Z, an employee on the "ekvm" device ran the file tor-browser-windows-x86_64-portable-15.0.17.exe /S from their Downloads folder, using a command that triggered a silent installation.
+With a file hit confirmed, the next question was whether that installer was ever actually run. I searched process events for the installer's filename and found my answer: at `2026-07-11T08:12:07.8552813Z`, the "ekvm" device executed `tor-browser-windows-x86_64-portable-15.0.17.exe /S` straight from the Downloads folder. The `/S` flag is a silent install switch, meaning the user deliberately avoided the usual installer prompts, not something that happens by accident.
 
 <details>
 <summary><strong>▶ Query used to locate event</strong></summary>
@@ -98,7 +100,7 @@ DeviceProcessEvents
 
 ### 3️⃣ Searched the `DeviceProcessEvents` Table for TOR Browser Execution
 
-Searched the DeviceProcessEvents table for any indication that user "employee" actually opened the tor browser. There was evidence that they did open it at 2026-07-11T08:12:43.7777455Z. There were several other instances of firefox.exe (Tor) as well as tor.exe spawned afterwards.
+Installing Tor and actually opening it are two different things, so I checked for that next. The logs confirmed the browser was launched at `2026-07-11T08:12:43.7777455Z`, with `firefox.exe` (the process Tor Browser runs under) and `tor.exe` both spawning shortly after. That's the clearest signal yet: not just downloaded, but opened and running.
 
 <details>
 <summary><strong>▶ Query used to locate events</strong></summary>
@@ -119,7 +121,7 @@ DeviceProcessEvents
 
 ### 4️⃣ Searched the `DeviceNetworkEvents` Table for TOR Network Connections
 
-Search the DeviceNetworkEvents table for any indication the tor browser was used to establish a connection using any of the known tor ports. At 2026-07-11T08:12:54.0719267Z, the device ekvm successfully established a network connection to the remote IP address 141.105.130.172 over port 9001. The connection was initiated by the Tor process (tor.exe), which was running under the ekvm user account from the directory C:\Users\ekvm\Desktop\Tor Browser\Browser\TorBrowser\Tor\tor.exe. This indicates that the Tor Browser installation on the device was actively communicating with a Tor network relay.
+The last piece was proving the browser actually connected to the Tor network, not just opened and sat idle. I filtered network events down to the ports Tor is known to use. At `2026-07-11T08:12:54.0719267Z`, "ekvm" successfully connected to `141.105.130.172` over port `9001`, initiated by `tor.exe` running from `C:\Users\ekvm\Desktop\Tor Browser\Browser\TorBrowser\Tor\tor.exe`. That confirms the installation wasn't just present on disk, it was actively talking to a real Tor relay.
 
 <details>
 <summary><strong>▶ Query used to locate events</strong></summary>
@@ -142,93 +144,73 @@ DeviceNetworkEvents
 
 ## 🕒 Timeline of Events
 
+Putting the four queries together, here's how the activity played out from download to Tor browsing:
+
 ### 1. TOR Installer Download
-
 **Timestamp:** `2026-07-11T04:10:25Z – 2026-07-11T04:10:30Z`
-
-**Event:** The user **"ekvm"** prepared and created a file named **tor-browser-windows-x86_64-portable-15.0.17.exe** on the local system.
-
-**Action:** File rename and file creation detected.
-
+The user **ekvm** saved a file named **tor-browser-windows-x86_64-portable-15.0.17.exe** to their system.
+**Action:** File creation / rename detected.
 **File Path:** `C:\Users\ekvm\Downloads\tor-browser-windows-x86_64-portable-15.0.17.exe`
 
 ---
 
 ### 2. Silent TOR Installation
-
 **Timestamp:** `2026-07-11T04:12:07Z`
-
-**Event:** The user **"ekvm"** executed **tor-browser-windows-x86_64-portable-15.0.17.exe** in silent mode, initiating a background installation of the TOR Browser.
-
+**ekvm** ran the installer with the silent-install flag, so the Tor Browser installed in the background with no visible setup window.
 **Action:** Process creation detected.
-
 **Command:** `tor-browser-windows-x86_64-portable-15.0.17.exe /S`
-
 **File Path:** `C:\Users\ekvm\Downloads\tor-browser-windows-x86_64-portable-15.0.17.exe`
 
 ---
 
 ### 3. TOR Browser Execution
-
 **Timestamp:** `2026-07-11T04:12:43Z`
-
-**Event:** User **"ekvm"** launched the **TOR Browser**. Associated processes including **firefox.exe** and **tor.exe** were created, confirming a successful launch.
-
-**Action:** Process creation of TOR Browser-related executables detected.
-
+**ekvm** opened the Tor Browser. `firefox.exe` and `tor.exe` both spawned right after, confirming the launch actually succeeded rather than failing silently.
+**Action:** Process creation of Tor Browser-related executables detected.
 **File Path:** `C:\Users\EKVM\Desktop\Tor Browser\Browser\tor.exe`
 
 ---
 
 ### 4. Initial TOR Network Connection
-
 **Timestamp:** `2026-07-11T04:12:50Z`
-
-**Event:** A network connection to **178.239.17.187:9001** was established by **tor.exe**, confirming TOR network activity.
-
+`tor.exe` reached out and connected to **178.239.17.187:9001**, the first confirmed contact with the Tor network.
 **Action:** Connection success.
-
 **Process:** `tor.exe`
-
 **File Path:** `C:\Users\EKVM\Desktop\Tor Browser\Browser\tor.exe`
 
 ---
 
 ### 5. Additional TOR Relay Connections
-
 **Timestamps:**
 - **2026-07-11T04:12:51Z** – Connected to a remote relay over **port 9001**
 - **2026-07-11T04:12:54Z** – Connected to **136.243.92.194:9001**
 - **2026-07-11T04:12:54Z** – Connected to **141.105.130.172:9001**
 - **2026-07-11T04:13:03Z** – Local connection to **127.0.0.1:9150**
 
-**Event:** Additional TOR relay connections were established, indicating continued TOR Browser activity.
-
+A handful of relay connections followed in quick succession, along with a local connection on port 9150, which is the SOCKS proxy Tor Browser routes traffic through internally. This is normal behavior once Tor is actively running and browsing.
 **Action:** Multiple successful connections detected.
 
 ---
 
 ### 6. TOR Shopping List Creation
-
 **Timestamp:** `2026-07-11T04:18:54Z`
-
-**Event:** The user **"ekvm"** created a file named **tor shopping list.txt** on the desktop.
-
+**ekvm** created a file named **tor shopping list.txt** on the desktop, after the browsing session was already underway.
 **Action:** File creation detected.
-
 **File Path:** `C:\Users\EKVM\Desktop\tor shopping list.txt`
 
 ---
 
 ## 📋 Summary
 
-On July 11, 2026, the user account ekvm bypassed software restrictions by running a portable Tor Browser installer with a silent background parameter (/S), extracting the executable environment directly into a user-writable desktop directory to evade administrative alerts. Upon launch, the application configured a local SOCKS tunnel (127.0.0.1:9150) and established encrypted connections to multiple external Tor relay nodes (178.239.17.187, 136.243.92.194, and 141.105.130.172) over port 9001, completely circumvention network perimeter controls. The employee then engaged in an active, multi-page browsing session spanning over twenty consecutive browser tabs before concluding the activity by generating a custom file directly on the desktop titled tor shopping list.txt. It is recommended to immediately isolate the host, harvest the text artifact for content verification, and enforce application restriction policies to block execution from user-writable directories.
+On July 11, 2026, the user account **ekvm** downloaded a portable Tor Browser installer and ran it with a silent-install flag, a deliberate choice that avoids the normal install prompts and makes the activity less visible. Once installed, the browser opened a local SOCKS proxy on `127.0.0.1:9150` and connected out to three separate Tor relay nodes (`178.239.17.187`, `136.243.92.194`, `141.105.130.172`) over port 9001, successfully routing traffic through the Tor network. The user then browsed for a while before creating a file named `tor shopping list.txt` directly on the desktop. Taken together, the installer method, the silent flag, and the file left behind point to intentional use rather than an accidental download.
+
+**My recommendation:** isolate the host, pull the `tor shopping list.txt` file for content review, and put an application control policy in place that blocks execution from user-writable folders like Desktop and Downloads, since that's exactly where this installer ran from.
 
 ---
 
 ## ✅ Response Taken
 
-**TOR usage was confirmed on endpoint EKVM.** The device was isolated and the user's direct manager was notified.
+**TOR usage was confirmed on endpoint EKVM.** The device was isolated, and the user's direct manager was notified.
 
 ---
 
