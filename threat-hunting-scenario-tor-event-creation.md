@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧅 Scenario Build: Unauthorized TOR Usage
+# 🧅 Scenario Build
 
 <img width="1774" height="887" alt="image" src="https://github.com/user-attachments/assets/aa37907c-bb04-46dd-91d2-b443043a10bb" />
 
