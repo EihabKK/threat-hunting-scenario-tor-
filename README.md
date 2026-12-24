@@ -80,7 +80,7 @@ DeviceFileEvents
 
 ### 2️⃣ Searched the `DeviceProcessEvents` Table
 
-With a file hit confirmed, the next question was whether that installer was ever actually run. I searched process events for the installer's filename and found my answer: at `2026-07-11T08:12:07.8552813Z`, the "ekvm" device executed `tor-browser-windows-x86_64-portable-15.0.17.exe /S` straight from the Downloads folder. The `/S` flag is a silent install switch, meaning the user deliberately avoided the usual installer prompts, not something that happens by accident.
+With a file hit confirmed, the next question was whether that installer was ever actually run. I searched process events for the installer's filename and found my answer: at `2026-07-11T04:12:07.8552813Z`, the "ekvm" device executed `tor-browser-windows-x86_64-portable-15.0.17.exe /S` straight from the Downloads folder. The `/S` flag is a silent install switch, meaning the user deliberately avoided the usual installer prompts, not something that happens by accident.
 
 <details>
 <summary><strong>▶ Query used to locate event</strong></summary>
@@ -121,7 +121,7 @@ DeviceProcessEvents
 
 ### 4️⃣ Searched the `DeviceNetworkEvents` Table for TOR Network Connections
 
-The last piece was proving the browser actually connected to the Tor network, not just opened and sat idle. I filtered network events down to the ports Tor is known to use. At `2026-07-11T08:12:54.0719267Z`, "ekvm" successfully connected to `141.105.130.172` over port `9001`, initiated by `tor.exe` running from `C:\Users\ekvm\Desktop\Tor Browser\Browser\TorBrowser\Tor\tor.exe`. That confirms the installation wasn't just present on disk, it was actively talking to a real Tor relay.
+The last piece was proving the browser actually connected to the Tor network, not just opened and sat idle. I filtered network events down to the ports Tor is known to use. At `2026-07-11T04:12:54.0719267Z`, "ekvm" successfully connected to `141.105.130.172` over port `9001`, initiated by `tor.exe` running from `C:\Users\ekvm\Desktop\Tor Browser\Browser\TorBrowser\Tor\tor.exe`. That confirms the installation wasn't just present on disk, it was actively talking to a real Tor relay.
 
 <details>
 <summary><strong>▶ Query used to locate events</strong></summary>
